@@ -1,864 +1,249 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ari Wibowo | Portofolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ahmat Hardiansyah — Application Support / NOC</title>
+  <meta name="description" content="Portofolio Ahmat Hardiansyah, IT Engineer di bidang NOC dan Application Support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.65; }
-    .wrap { max-width:760px; margin:0 auto; padding:0 18px; }
-    header { padding:48px 0 28px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#111a2b 0%,var(--bg) 100%); }
-    .tag { color:var(--accent); font-size:13px; letter-spacing:1px; text-transform:uppercase; margin:0 0 6px; }
-    h1 { font-size:38px; margin:0; line-height:1.2; }
-    section { padding:28px 0 4px; }
-    h2 { font-size:26px; margin:0; line-height:1.2; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
-    .card h3 { margin:0 0 6px; font-size:18px; }
-    .card p { margin:0 0 10px; font-size:15px; }
-    .badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-    .badge { background:#1f6feb22; color:var(--accent); border:1px solid #1f6feb66; padding:1px 9px; border-radius:999px; font-size:12px; }
-    .empty { border-style:dashed; color:var(--muted); text-align:center; font-size:14px; padding:22px 16px; }
+    :root {
+      --ink: #14213d;
+      --ink-soft: #4a5670;
+      --paper: #eef1f4;
+      --panel: #ffffff;
+      --line: #cbd3dc;
+      --ok: #17895c;
+      --ok-bg: #e2f4ec;
+      --warn: #e09f1f;
+      --focus: #1b5fd6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e8edf5;
+        --ink-soft: #a3aec2;
+        --paper: #0f1626;
+        --panel: #172036;
+        --line: #2b3652;
+        --ok: #4cc795;
+        --ok-bg: #12332a;
+        --warn: #f0b84a;
+        --focus: #7ab0ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-    .group { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
-    .group-head { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
-    .logo { width:64px; height:64px; flex:0 0 64px; border-radius:14px; object-fit:cover; object-position:center; background:#0a0e14; border:1px solid var(--line); }
-    .logo.fit { object-fit:contain; background:#04070f; }
-    .group-desc { margin:0 0 10px; font-size:15px; color:var(--muted); }
-    .group .card { background:var(--bg); }
-    .group-foot { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; align-items:center; gap:8px; }
-    .lang-dot { width:10px; height:10px; border-radius:50%; background:#3572A5; }
+    /* Header */
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+    .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink-soft); font-weight: 500; font-size: .95rem; }
+    nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
-    .slides { display:flex; align-items:flex-start; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-    .slides::-webkit-scrollbar { display:none; }
-    .slide { flex:0 0 100%; scroll-snap-align:start; min-width:0; }
-    .nav { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
-    .dots { display:flex; gap:8px; }
-    .dot { width:8px; height:8px; border-radius:50%; background:var(--line); cursor:pointer; }
-    .dot.on { background:var(--accent); }
-    .arrow { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:50%; width:34px; height:34px; font-size:16px; cursor:pointer; padding:0; }
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 72px 0 64px; }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+    .hero p { color: var(--ink-soft); max-width: 46ch; margin: 0 0 28px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600; text-decoration: none;
+      border: 2px solid var(--ink); color: var(--ink);
+    }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn:hover { transform: translateY(-1px); }
 
-    .actions { display:flex; flex-wrap:wrap; gap:8px; }
-    .tab { background:transparent; color:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:6px 12px; font-weight:600; font-size:13px; cursor:pointer; }
-    .tab.on { background:var(--accent); color:#04122b; }
-    .panel { display:none; }
-    .panel.open { display:block; }
-    pre { margin:10px 0 0; background:#0a0e14; border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; font-size:12.5px; line-height:1.5; font-family:ui-monospace,Menlo,Consolas,monospace; color:#d6e2f0; max-height:320px; overflow-y:auto; }
-    .copy { background:var(--accent); color:#04122b; border:none; border-radius:8px; padding:5px 12px; font-weight:600; font-size:12px; cursor:pointer; margin-top:8px; }
-    .logic { margin:10px 0 0; padding-left:20px; font-size:14.5px; }
-    .logic li { margin-bottom:6px; }
-    .logic code { background:#0a0e14; border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:12.5px; font-family:ui-monospace,Menlo,Consolas,monospace; }
+    /* Status board (the one memorable element) */
+    .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .board-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: .95rem; }
+    .board-head span:last-child { font-weight: 500; color: var(--ink-soft); font-size: .85rem; }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--line); align-items: center; }
+    .row:last-child { border-bottom: 0; }
+    .row b { display: block; font-weight: 600; font-size: .98rem; }
+    .row small { color: var(--ink-soft); font-size: .85rem; }
+    .state { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--paper); color: var(--ink-soft); white-space: nowrap; }
+    .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .row.ok .state { background: var(--ok-bg); color: var(--ok); }
+    .row.ok .state::before { background: var(--ok); }
 
-    .demo { margin-top:10px; }
-    .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-    .demo input, .demo select { background:#0a0e14; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:16px; font-family:inherit; min-width:0; }
-    .demo input.grow { flex:1 1 140px; }
-    .demo input.qty { width:84px; }
-    .go { background:var(--accent); color:#04122b; border:none; border-radius:8px; padding:8px 14px; font-weight:600; font-size:14px; cursor:pointer; }
-    .go.alt { background:transparent; color:var(--accent); border:1px solid var(--accent); }
-    .go:disabled { opacity:.4; cursor:not-allowed; }
-    .chip { background:transparent; color:var(--accent); border:1px solid #1f6feb66; border-radius:999px; padding:3px 10px; font-size:12px; cursor:pointer; }
-    .term { margin-top:10px; background:#0a0e14; border:1px solid var(--line); border-radius:8px; padding:12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; line-height:1.5; color:#d6e2f0; white-space:pre-wrap; word-break:break-word; min-height:60px; max-height:260px; overflow-y:auto; }
-    .wrow { display:flex; align-items:center; gap:10px; margin-top:8px; }
-    .wrow span { width:72px; font-size:14px; color:var(--muted); }
-    .wrow input { width:110px; }
-    .term.table { white-space:pre; overflow-x:auto; word-break:normal; }
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.9rem; letter-spacing: -0.01em; margin: 0 0 24px; }
+    .about { max-width: 62ch; }
+    .about p { margin: 0 0 14px; color: var(--ink-soft); }
 
-    footer { margin-top:36px; padding:22px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; text-align:center; }
-    @media (max-width:480px){ h1{font-size:32px;} header{padding:40px 0 24px;} }
+    .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 32px 28px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid var(--paper); }
+    .timeline time { font-size: .88rem; color: var(--ink-soft); font-weight: 500; }
+    .timeline h3 { margin: 2px 0 6px; font-size: 1.15rem; font-family: "Bricolage Grotesque", sans-serif; }
+    .timeline p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+    .skills h3 { font-size: 1rem; margin: 0 0 10px; font-family: "Bricolage Grotesque", sans-serif; }
+    .skills ul { list-style: none; margin: 0; padding: 0; }
+    .skills li { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+
+    .contact p { color: var(--ink-soft); max-width: 52ch; margin: 0 0 20px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--ink-soft); font-size: .9rem; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 48px 0 40px; gap: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#">Ahmat Hardiansyah</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#skill">Skill</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <div class="wrap">
-    <p class="tag">Portofolio</p>
-    <h1>Ari Wibowo</h1>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <section>
-    <div class="group">
-      <div class="group-head">
-        <img class="logo" src="E1A061CD-EF4C-480A-B707-7B6DE156C0A1.jpeg" alt="Python">
-        <h2>Python</h2>
-      </div>
-      <p class="group-desc">Latihan dan proyek Python: function, list, loop, kondisi, dan input pengguna.</p>
-      <div class="badges">
-        <span class="badge">python</span><span class="badge">function</span><span class="badge">list</span><span class="badge">while-loop</span><span class="badge">random</span><span class="badge">tabulate</span>
-      </div>
-
-      <div class="slides" id="slides">
-
-        <!-- SLIDE 1: Sistem Pemesanan Makanan -->
-        <div class="slide">
-          <div class="card">
-            <h3>Sistem Pemesanan Makanan</h3>
-            <p>Program pemesanan makanan di terminal. Pengguna memilih jenis makanan (Italian atau Indian), melihat menu yang tersedia, lalu memesan menu dengan jumlah tertentu. Jika menu tidak ada, program memberi tahu bahwa menu tidak ditemukan.</p>
-            <div class="badges">
-              <span class="badge">Function</span><span class="badge">List</span><span class="badge">If / Elif / Else</span><span class="badge">Input</span>
-            </div>
-            <div class="actions">
-              <button class="tab" type="button" data-panel="kode">Kode</button>
-              <button class="tab" type="button" data-panel="hasil">Hasil</button>
-              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
-            </div>
-
-            <div class="panel" data-name="kode">
-<pre>italian_food = [
-  "Pasta Bolognase", 
-  "Papperoni pizza",
-  "Margherita pizza", 
-  "Lasagna"
-]
-
-indian_food = [   
-  "Curry", 
-  "Chutney",
-  "Samosa",
-  "Naan"
-]
-
-def find_meal(name, menu):
-  return name if name in menu else None
-
-def select_meal(name, food_type):
-  if food_type == "Italian":
-    return find_meal(name, italian_food)
-  elif food_type == "Indian":
-    return find_meal(name, indian_food)
-  else:
-    return None
-     
-
-def display_available_meals(food_type):
-  if food_type == "Italian":
-    print("Available Italian Meals:")
-    for meal in italian_food:
-      print(meal)
-  elif food_type == "Indian":
-    print("Available Indian Meals:")
-    for meal in indian_food:
-      print(meal)
-  else:
-    print("Invalid food type")
-
-def create_summary(name, amount, food_type):
-  order = select_meal(name, food_type)
-  if order:
-    return f"You ordered {amount} {name}"
-  else: 
-    return "Meal not found"
-
-print("Welcome to the Food Order System!")
-type_input = input("Enter the type of food you want to order: ")
-display_available_meals(type_input)
-name_input = input("Enter the name of the meal you want to order: ")
-amount_input = int(input("Enter the quantity you want to order: "))
-
-result = create_summary(name_input, amount_input, type_input)
-print(result)</pre>
-              <button class="copy" type="button">Copy kode</button>
-            </div>
-
-            <div class="panel" data-name="hasil">
-              <div class="demo">
-                <div class="row">
-                  <select id="f-type" aria-label="Jenis makanan">
-                    <option value="Italian">Italian</option>
-                    <option value="Indian">Indian</option>
-                  </select>
-                </div>
-                <div class="row" id="f-chips"></div>
-                <div class="row">
-                  <input class="grow" id="f-name" type="text" placeholder="Nama menu, contoh: Lasagna" autocapitalize="off" autocomplete="off">
-                  <input class="qty" id="f-qty" type="number" min="1" value="1" aria-label="Jumlah">
-                  <button class="go" id="f-go" type="button">Pesan</button>
-                </div>
-                <div class="term" id="f-out"></div>
-              </div>
-            </div>
-
-            <div class="panel" data-name="logika">
-              <ol class="logic">
-                <li>Dua list, <code>italian_food</code> dan <code>indian_food</code>, menyimpan nama-nama menu.</li>
-                <li><code>find_meal</code> mengecek apakah nama yang diketik ada di dalam menu. Kalau ada, nama itu dikembalikan. Kalau tidak, hasilnya <code>None</code>.</li>
-                <li><code>select_meal</code> memilih list menu sesuai jenis makanan (Italian atau Indian), lalu memanggil <code>find_meal</code>. Jenis lain menghasilkan <code>None</code>.</li>
-                <li><code>display_available_meals</code> mencetak semua menu dari jenis yang dipilih memakai <code>for</code> loop. Kalau jenisnya tidak dikenal, muncul "Invalid food type".</li>
-                <li><code>create_summary</code> membuat kalimat pesanan kalau menunya ditemukan, dan "Meal not found" kalau tidak.</li>
-                <li>Alur utamanya: pengguna mengetik jenis makanan, program menampilkan menu, pengguna mengetik nama menu dan jumlah, lalu hasilnya dicetak.</li>
-              </ol>
-            </div>
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Menjaga sistem tetap hidup, 24/7.</h1>
+          <p>Saya Ahmat Hardiansyah, IT Engineer di bidang NOC dan Application Support. Saya memantau jaringan dan aplikasi, menangani insiden, dan memastikan layanan kembali normal secepat mungkin.</p>
+          <div class="btns">
+            <a class="btn primary" href="#kontak">Hubungi saya</a>
+            <a class="btn" href="#pengalaman">Lihat pengalaman</a>
           </div>
         </div>
 
-        <!-- SLIDE 2: To-Do List -->
-        <div class="slide">
-          <div class="card">
-            <h3>To-Do List Interaktif</h3>
-            <p>Program daftar tugas di terminal. Pengguna bisa menambah tugas, menghapus tugas terakhir, dan melihat daftar yang selalu diperbarui sampai memilih keluar.</p>
-            <div class="badges">
-              <span class="badge">List</span><span class="badge">While loop</span><span class="badge">If / Elif</span><span class="badge">Input</span>
-            </div>
-            <div class="actions">
-              <button class="tab" type="button" data-panel="kode">Kode</button>
-              <button class="tab" type="button" data-panel="hasil">Hasil</button>
-              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
-            </div>
+        <div class="board" aria-label="Papan status keahlian">
+          <div class="board-head"><span>Papan status keahlian</span><span id="stamp">Memeriksa…</span></div>
+          <div class="row" data-note="Operational"><div><b>Monitoring</b><small>Pantau jaringan &amp; aplikasi real-time</small></div><span class="state">Memeriksa</span></div>
+          <div class="row" data-note="Operational"><div><b>Incident handling</b><small>Triase, eskalasi, dan pemulihan layanan</small></div><span class="state">Memeriksa</span></div>
+          <div class="row" data-note="Operational"><div><b>Application support</b><small>Analisis log dan troubleshooting aplikasi</small></div><span class="state">Memeriksa</span></div>
+          <div class="row" data-note="Operational"><div><b>Networking</b><small>TCP/IP, routing, switching, VPN</small></div><span class="state">Memeriksa</span></div>
+          <div class="row" data-note="Operational"><div><b>Linux &amp; database</b><small>Command line, SQL, dan scripting dasar</small></div><span class="state">Memeriksa</span></div>
+        </div>
+      </div>
+    </div>
 
-            <div class="panel" data-name="kode">
-<pre>todo_list = []
+    <section id="tentang">
+      <div class="wrap about">
+        <h2>Tentang saya</h2>
+        <p>Saya bekerja di sisi operasional IT: memastikan jaringan dan aplikasi berjalan stabil, mencatat setiap insiden dengan jelas, dan mencari akar masalah supaya tidak terulang.</p>
+        <p>Ganti paragraf ini dengan cerita singkat tentang latar belakang, pendidikan, dan hal yang sedang Anda pelajari.</p>
+      </div>
+    </section>
 
-while True:
-  if not todo_list:
-    print("Your ToDo list is empty")
-  else:
-    index = 1
-    for task in todo_list: 
-      print(f"{index}. {task}")
-      index += 1
+    <section id="pengalaman">
+      <div class="wrap">
+        <h2>Pengalaman</h2>
+        <ol class="timeline">
+          <li>
+            <time>2023 – sekarang</time>
+            <h3>NOC / Application Support — Nama Perusahaan</h3>
+            <p>Memantau infrastruktur dan aplikasi, menangani tiket insiden, dan berkoordinasi dengan tim terkait untuk pemulihan layanan. Ganti dengan pencapaian nyata, misalnya waktu respons atau jumlah sistem yang dipantau.</p>
+          </li>
+          <li>
+            <time>2021 – 2023</time>
+            <h3>IT Support — Nama Perusahaan</h3>
+            <p>Mendukung pengguna, menyelesaikan masalah perangkat dan aplikasi, serta menyusun dokumentasi penanganan.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-  print("Options:")
-  print("1. Add Task")
-  print("2. Remove Task")   
-  print("3. Quit")
-
-  choice = input("Enter your choice (1, 2, or 3): ")
-
-  if choice == "1":
-    print("Adding task")
-    new_task = input("Enter the task: ")
-    todo_list.append(new_task)
-    print(f"Task '{new_task}' added to the ToDo list")
-  elif choice == "2":
-    print("Removing task")
-    if len(todo_list) &gt; 0:
-      removed_task = todo_list.pop()
-    else:
-      print("YourToDo List Empty")
-  elif choice == "3":
-    print("Quitting")
-    break</pre>
-              <button class="copy" type="button">Copy kode</button>
-            </div>
-
-            <div class="panel" data-name="hasil">
-              <div class="demo">
-                <div class="row">
-                  <input class="grow" id="t-in" type="text" placeholder="Tulis tugas, contoh: Belajar SQL" autocomplete="off">
-                  <button class="go" id="t-add" type="button">Tambah</button>
-                  <button class="go alt" id="t-del" type="button">Hapus terakhir</button>
-                </div>
-                <div class="term" id="t-out"></div>
-              </div>
-            </div>
-
-            <div class="panel" data-name="logika">
-              <ol class="logic">
-                <li><code>todo_list</code> dimulai sebagai list kosong, dan <code>while True</code> membuat program terus berulang sampai pengguna memilih keluar.</li>
-                <li>Di setiap putaran, kalau list kosong program menampilkan pesan kosong. Kalau ada isinya, tiap tugas dicetak dengan nomor urut lewat <code>for</code> loop.</li>
-                <li>Pengguna memilih menu 1, 2, atau 3 lewat <code>input</code>.</li>
-                <li>Pilihan 1: program meminta teks tugas, lalu memasukkannya ke list dengan <code>append</code>.</li>
-                <li>Pilihan 2: <code>pop()</code> menghapus tugas paling akhir. Kalau list sudah kosong, program hanya menampilkan pesan.</li>
-                <li>Pilihan 3: <code>break</code> menghentikan loop, jadi program selesai.</li>
-              </ol>
-            </div>
+    <section id="skill">
+      <div class="wrap">
+        <h2>Skill</h2>
+        <div class="skills">
+          <div>
+            <h3>Monitoring &amp; operasi</h3>
+            <ul><li>Zabbix / Grafana / Nagios</li><li>Ticketing &amp; SLA</li><li>Incident management</li></ul>
+          </div>
+          <div>
+            <h3>Sistem &amp; jaringan</h3>
+            <ul><li>Linux &amp; Windows Server</li><li>TCP/IP, DNS, VPN</li><li>Cisco / MikroTik</li></ul>
+          </div>
+          <div>
+            <h3>Aplikasi &amp; data</h3>
+            <ul><li>SQL (MySQL / PostgreSQL)</li><li>Analisis log</li><li>Bash / Python dasar</li></ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- SLIDE 3: Batu Gunting Kertas -->
-        <div class="slide">
-          <div class="card">
-            <h3>Batu Gunting Kertas</h3>
-            <p>Game melawan komputer dengan pilihan acak. Siapa yang lebih dulu menang 2 ronde jadi pemenangnya (best of three), lengkap dengan skor tiap ronde.</p>
-            <div class="badges">
-              <span class="badge">random</span><span class="badge">While loop</span><span class="badge">If / Elif</span><span class="badge">Validasi input</span>
-            </div>
-            <div class="actions">
-              <button class="tab" type="button" data-panel="kode">Kode</button>
-              <button class="tab" type="button" data-panel="hasil">Hasil</button>
-              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
-            </div>
-
-            <div class="panel" data-name="kode">
-<pre>import random
-
-print("Let's play rock, paper, or scissors")
-
-choices = ["rock", "paper", "scissors"]
-player_wins = 0
-computer_wins = 0
-
-while player_wins &lt; 2 and computer_wins &lt; 2:
-  player_choice = input("\nChoose rock, paper, or scissors: ").lower().strip()
-  if player_choice not in choices:
-    print("invalid choices, try again.")
-    continue
-
-  computer_choice = random.choice(choices)
-  print(f"Computer chose: {computer_choice}")
-
-  if (player_choice == "rock" and computer_choice == "scissors") or (player_choice == "scissors" and computer_choice == "paper") or (player_choice == "paper" and computer_choice == "rock"):
-    winner = "Player"
-  elif player_choice == computer_choice:
-    winner = "Tie"
-  else:
-    winner = "Computer"
-
-  if winner == "Player":
-    player_wins += 1
-    print("You won")
-  elif winner == "Computer":
-    computer_wins += 1
-    print("Computer won")
-  else:
-    print("It's a tie")
-
-  print(f"Current Score - Player:{player_wins}, Computer: {computer_wins}")
-
-if player_wins &gt; computer_wins:
-  print("Congratulations! You Won the best of three")
-else:
-  print("Computer Won the best of three, Better luck next time")</pre>
-              <button class="copy" type="button">Copy kode</button>
-            </div>
-
-            <div class="panel" data-name="hasil">
-              <div class="demo">
-                <div class="row">
-                  <button class="go pick" type="button" data-pick="rock">&#9994; Rock</button>
-                  <button class="go pick" type="button" data-pick="paper">&#9995; Paper</button>
-                  <button class="go pick" type="button" data-pick="scissors">&#9996;&#65039; Scissors</button>
-                  <button class="go alt" id="r-reset" type="button">Main lagi</button>
-                </div>
-                <div class="term" id="r-out"></div>
-              </div>
-            </div>
-
-            <div class="panel" data-name="logika">
-              <ol class="logic">
-                <li><code>choices</code> berisi tiga pilihan, dan skor <code>player_wins</code> serta <code>computer_wins</code> dimulai dari 0.</li>
-                <li>Loop <code>while</code> berjalan selama kedua skor masih di bawah 2. Itu yang membuat game berakhir saat salah satu pihak menang 2 ronde (best of three).</li>
-                <li>Input pemain dirapikan dengan <code>.lower().strip()</code>. Kalau pilihannya tidak ada di <code>choices</code>, program menampilkan pesan lalu <code>continue</code>, jadi ronde itu tidak dihitung.</li>
-                <li>Komputer memilih secara acak dengan <code>random.choice</code>.</li>
-                <li>Pemain menang kalau kombinasinya rock lawan scissors, scissors lawan paper, atau paper lawan rock. Kalau pilihannya sama hasilnya seri, dan selain itu komputer yang menang.</li>
-                <li>Skor pemenang ronde ditambah 1 lalu dicetak. Setelah loop selesai, kedua skor dibandingkan untuk mengumumkan pemenang akhir.</li>
-              </ol>
-            </div>
-          </div>
+    <section id="kontak" class="contact">
+      <div class="wrap">
+        <h2>Kontak</h2>
+        <p>Terbuka untuk peluang di bidang NOC, Application Support, dan IT Operations.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:email@contoh.com">email@contoh.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/username" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/ahmathardiansyah" target="_blank" rel="noopener">GitHub</a>
         </div>
-
-        <!-- SLIDE 4: Kalkulator Power Attack Senjata -->
-        <div class="slide">
-          <div class="card">
-            <h3>Kalkulator Power Attack Senjata</h3>
-            <p>Program menghitung kekuatan serangan (power attack) tiap senjata, yaitu damage dipangkatkan dua. Hasilnya ditampilkan dalam bentuk tabel rapi memakai library <code>tabulate</code>.</p>
-            <div class="badges">
-              <span class="badge">math</span><span class="badge">tabulate</span><span class="badge">List</span><span class="badge">For loop</span>
-            </div>
-            <div class="actions">
-              <button class="tab" type="button" data-panel="kode">Kode</button>
-              <button class="tab" type="button" data-panel="hasil">Hasil</button>
-              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
-            </div>
-
-            <div class="panel" data-name="kode">
-<pre>import math
-from tabulate import tabulate
-
-weapons = [
-  ["Sword", 5], 
-  ["Axe", 7], 
-  ["Wand", 4]
-]
-
-results = []
-
-for weapon in weapons:
-   name = weapon[0]
-   damage = weapon[1]
-
-   power_attack = math.pow(damage, 2)
-  
-   results.append([name,damage,power_attack])
-
-headers= ["Weapon", "Damage", "Power Attack"]
-
-output = tabulate(results, headers) 
-print(output)</pre>
-              <button class="copy" type="button">Copy kode</button>
-            </div>
-
-            <div class="panel" data-name="hasil">
-              <div class="demo">
-                <div id="w-rows"></div>
-                <div class="term table" id="w-out"></div>
-              </div>
-            </div>
-
-            <div class="panel" data-name="logika">
-              <ol class="logic">
-                <li><code>weapons</code> adalah list yang isinya pasangan [nama senjata, damage], dan <code>results</code> dimulai kosong untuk menampung hasil.</li>
-                <li><code>for</code> loop mengambil satu senjata per putaran. Nama diambil dari <code>weapon[0]</code> dan damage dari <code>weapon[1]</code>.</li>
-                <li><code>math.pow(damage, 2)</code> memangkatkan damage dengan 2, dan hasilnya adalah power attack.</li>
-                <li>Nama, damage, dan power attack dimasukkan sebagai satu baris ke <code>results</code>.</li>
-                <li><code>tabulate(results, headers)</code> mengubah semua baris menjadi tabel rapi dengan judul kolom Weapon, Damage, dan Power Attack.</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 5: Menggambar Kartu Remi -->
-        <div class="slide">
-          <div class="card">
-            <h3>Menggambar Kartu Remi</h3>
-            <p>Program menarik kartu dari satu set 52 kartu remi yang diacak. Pengguna menentukan jumlah kartu yang diambil, lalu tiap kartu digambar dengan ASCII art di terminal. Program berhenti saat kartu habis, dan input yang tidak valid ditangani dengan try / except.</p>
-            <div class="badges">
-              <span class="badge">Function</span><span class="badge">List</span><span class="badge">Tuple</span><span class="badge">random</span><span class="badge">While loop</span><span class="badge">try / except</span>
-            </div>
-            <div class="actions">
-              <button class="tab" type="button" data-panel="kode">Kode</button>
-              <button class="tab" type="button" data-panel="hasil">Hasil</button>
-              <button class="tab" type="button" data-panel="logika">Penjelasan logika</button>
-            </div>
-
-            <div class="panel" data-name="kode">
-<pre>import random
-
-def draw_card(deck, num_cards):
-  hand = []
-  for _ in range(num_cards): 
-    if deck:
-      hand.append(deck.pop())
-    else:
-      break
-  return hand, deck
-
-def create_deck():
-  suits = ["♥️", "♦️", "♣️", "♠️"]
-  ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
-  deck = []
-
-  for suit in suits:
-    for rank in ranks:
-      deck.append((suit, rank))
-    
-  random.shuffle(deck)
-  return deck
-
-def show_card(card):
- space = " "
- if len(card[1]) == 2:
-      space = ""
- print (f"""
-   +-------+
-   |{card[1]}     {space}|
-   |       |
-   |   {card[0]}   |
-   |       |
-   |{space}     {card[1]}|
-   +-------+
-   """)
-
-deck = create_deck()
-while len(deck) &gt; 0:
-  try:
-    num_cards = int(input("How many cards do you want to draw? "))
-  except ValueError:
-    print("Masukan angka yang valid.")
-    continue
-  if num_cards &lt;= 0 :
-    print("Minimal 1 Kartu.")
-    continue
-  hand, deck = draw_card(deck, num_cards)
-  for card in hand:
-    show_card(card)
-  print(f"Sisa kartu: {len(deck)}")
-print("We are out of cards")</pre>
-              <button class="copy" type="button">Copy kode</button>
-            </div>
-
-            <div class="panel" data-name="hasil">
-              <div class="demo">
-                <div class="row">
-                  <input class="qty" id="k-qty" type="number" min="1" value="2" aria-label="Jumlah kartu">
-                  <button class="go" id="k-go" type="button">Tarik kartu</button>
-                  <button class="go alt" id="k-reset" type="button">Kocok ulang</button>
-                </div>
-                <div class="term" id="k-out"></div>
-              </div>
-            </div>
-
-            <div class="panel" data-name="logika">
-              <ol class="logic">
-                <li><code>create_deck</code> menggabungkan 4 simbol (suit) dengan 13 angka (rank) sehingga jadi 52 kartu. Tiap kartu disimpan sebagai pasangan (suit, rank), lalu dikocok dengan <code>random.shuffle</code>.</li>
-                <li><code>draw_card</code> mengambil kartu dari ujung deck memakai <code>pop()</code> sebanyak jumlah yang diminta. Kalau deck habis di tengah jalan, <code>break</code> menghentikan pengambilan. Fungsi ini mengembalikan kartu yang ditarik (<code>hand</code>) dan sisa deck.</li>
-                <li><code>show_card</code> mencetak satu kartu sebagai gambar ASCII. Rank "10" punya 2 karakter, jadi variabel <code>space</code> dikosongkan supaya lebar kartu tetap sama dengan kartu lain.</li>
-                <li>Loop utama <code>while len(deck) &gt; 0</code> berjalan selama masih ada kartu. Pengguna mengetik jumlah kartu, dan <code>try / except ValueError</code> menangkap input yang bukan angka.</li>
-                <li>Kalau jumlahnya 0 atau negatif, program meminta ulang dengan <code>continue</code>. Kalau valid, kartu ditarik, digambar satu per satu, lalu sisa kartu dicetak.</li>
-                <li>Setelah deck habis, loop berhenti dan program mencetak "We are out of cards".</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 6: slot kosong, salin blok .slide di atas buat proyek berikutnya -->
-        <div class="slide">
-          <div class="card empty">Proyek Python berikutnya, segera hadir</div>
-        </div>
-
       </div>
-      <div class="nav">
-        <button class="arrow" id="prev" type="button" aria-label="Sebelumnya">&#8592;</button>
-        <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        <button class="arrow" id="next" type="button" aria-label="Berikutnya">&#8594;</button>
-      </div>
+    </section>
+  </main>
 
-      <div class="group-foot"><span class="lang-dot"></span>Python &middot; 5 proyek</div>
-    </div>
-  </section>
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> Ahmat Hardiansyah</div>
+  </footer>
 
-  <section>
-    <div class="group">
-      <div class="group-head">
-        <img class="logo" src="E1A061CD-EF4C-480A-B707-7B6DE156C0A1.jpeg" alt="SQL" loading="lazy">
-        <h2>SQL</h2>
-      </div>
-      <!-- Isi proyek SQL di sini nanti -->
-      <div class="card empty">Segera hadir</div>
-    </div>
-  </section>
+  <script>
+    (function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      var rows = document.querySelectorAll('.row');
+      var stamp = document.getElementById('stamp');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <section>
-    <div class="group">
-      <div class="group-head">
-        <img class="logo" src="3C456185-B71B-40B8-86F3-0DAB12DB8876.jpeg" alt="Power BI" loading="lazy">
-        <h2>Power BI</h2>
-      </div>
-      <!-- Isi proyek Power BI di sini nanti -->
-      <div class="card empty">Segera hadir</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="group">
-      <div class="group-head">
-        <img class="logo" src="50D324BD-AA1A-43D4-8EF8-F4282A3D3FC4.jpeg" alt="Machine Learning" loading="lazy">
-        <h2>Machine Learning</h2>
-      </div>
-      <!-- Isi proyek Machine Learning di sini nanti -->
-      <div class="card empty">Segera hadir</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="group">
-      <div class="group-head">
-        <img class="logo" src="D7B71AF2-F2EF-4161-A03E-4BDD2B06C6DE.jpeg" alt="AI &amp; Automation" loading="lazy">
-        <h2>AI &amp; Automation</h2>
-      </div>
-      <!-- Isi proyek AI & Automation (n8n) di sini nanti -->
-      <div class="card empty">Segera hadir</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="group">
-      <div class="group-head">
-        <img class="logo" src="IMG_7962.jpeg" alt="Excel" loading="lazy">
-        <h2>Excel</h2>
-      </div>
-      <!-- Isi proyek Excel di sini nanti -->
-      <div class="card empty">Segera hadir</div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">&copy; 2026 Ari Wibowo</div>
-</footer>
-
-<script>
-  /* ===== Slide ===== */
-  var s = document.getElementById("slides");
-  var sl = s.children;
-  var dots = document.querySelectorAll(".dot");
-
-  function go(i) {
-    i = Math.max(0, Math.min(sl.length - 1, i));
-    s.scrollTo({ left: sl[i].offsetLeft - sl[0].offsetLeft, behavior: "smooth" });
-  }
-  function cur() {
-    var best = 0, d = 1e9;
-    for (var i = 0; i < sl.length; i++) {
-      var x = Math.abs(sl[i].offsetLeft - sl[0].offsetLeft - s.scrollLeft);
-      if (x < d) { d = x; best = i; }
-    }
-    return best;
-  }
-  s.addEventListener("scroll", function () {
-    var c = cur();
-    dots.forEach(function (el, i) { el.classList.toggle("on", i === c); });
-  });
-  document.getElementById("prev").addEventListener("click", function () { go(cur() - 1); });
-  document.getElementById("next").addEventListener("click", function () { go(cur() + 1); });
-  dots.forEach(function (el, i) { el.addEventListener("click", function () { go(i); }); });
-
-  /* ===== Tab Kode / Hasil / Penjelasan logika ===== */
-  document.querySelectorAll(".tab").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var card = b.closest(".card");
-      var name = b.getAttribute("data-panel");
-      var panel = card.querySelector('.panel[data-name="' + name + '"]');
-      var willOpen = !panel.classList.contains("open");
-      card.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("open"); });
-      card.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("on"); });
-      if (willOpen) { panel.classList.add("open"); b.classList.add("on"); }
-    });
-  });
-
-  /* ===== Copy kode ===== */
-  document.querySelectorAll(".copy").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var teks = btn.closest(".panel").querySelector("pre").innerText;
-      navigator.clipboard.writeText(teks).then(function () {
-        btn.textContent = "Tersalin!";
-        setTimeout(function () { btn.textContent = "Copy kode"; }, 1500);
+      function setOk(row) {
+        row.classList.add('ok');
+        row.querySelector('.state').textContent = row.getAttribute('data-note');
+      }
+      function done() {
+        var d = new Date();
+        stamp.textContent = 'Semua normal · ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      }
+      if (reduce) {
+        rows.forEach(setOk);
+        done();
+        return;
+      }
+      rows.forEach(function (row, i) {
+        setTimeout(function () {
+          setOk(row);
+          if (i === rows.length - 1) done();
+        }, 500 + i * 450);
       });
-    });
-  });
-
-  /* ===== Demo 1: Sistem Pemesanan Makanan ===== */
-  var FOOD = {
-    Italian: ["Pasta Bolognase", "Papperoni pizza", "Margherita pizza", "Lasagna"],
-    Indian: ["Curry", "Chutney", "Samosa", "Naan"]
-  };
-  var fType = document.getElementById("f-type");
-  var fName = document.getElementById("f-name");
-  var fQty = document.getElementById("f-qty");
-  var fOut = document.getElementById("f-out");
-  var fChips = document.getElementById("f-chips");
-
-  function fHead(t) {
-    return "Welcome to the Food Order System!\n" +
-      "Enter the type of food you want to order: " + t + "\n" +
-      "Available " + t + " Meals:\n" + FOOD[t].join("\n");
-  }
-  function fShowMenu() {
-    var t = fType.value;
-    fOut.textContent = fHead(t) + "\nEnter the name of the meal you want to order: _";
-    fChips.innerHTML = "";
-    FOOD[t].forEach(function (m) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.textContent = m;
-      b.addEventListener("click", function () { fName.value = m; });
-      fChips.appendChild(b);
-    });
-  }
-  fType.addEventListener("change", function () { fName.value = ""; fShowMenu(); });
-  document.getElementById("f-go").addEventListener("click", function () {
-    var t = fType.value;
-    var n = fName.value.trim();
-    var q = parseInt(fQty.value, 10);
-    if (isNaN(q) || q < 1) { q = 1; fQty.value = 1; }
-    var hasil = FOOD[t].indexOf(n) !== -1 ? "You ordered " + q + " " + n : "Meal not found";
-    fOut.textContent = fHead(t) +
-      "\nEnter the name of the meal you want to order: " + n +
-      "\nEnter the quantity you want to order: " + q +
-      "\n" + hasil;
-  });
-  fShowMenu();
-
-  /* ===== Demo 2: To-Do List ===== */
-  var todo = [];
-  var tIn = document.getElementById("t-in");
-  var tOut = document.getElementById("t-out");
-  var tMsg = "";
-
-  function tRender() {
-    var daftar = todo.length
-      ? todo.map(function (x, i) { return (i + 1) + ". " + x; }).join("\n")
-      : "Your ToDo list is empty";
-    tOut.textContent = daftar + (tMsg ? "\n\n" + tMsg : "");
-  }
-  function tAdd() {
-    var v = tIn.value.trim();
-    if (!v) { return; }
-    todo.push(v);
-    tIn.value = "";
-    tMsg = "Adding task\nTask '" + v + "' added to the ToDo list";
-    tRender();
-  }
-  document.getElementById("t-add").addEventListener("click", tAdd);
-  tIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { tAdd(); } });
-  document.getElementById("t-del").addEventListener("click", function () {
-    if (todo.length > 0) {
-      var r = todo.pop();
-      tMsg = "Removing task\n(Task '" + r + "' removed)";
-    } else {
-      tMsg = "Removing task\nYourToDo List Empty";
-    }
-    tRender();
-  });
-  tRender();
-
-  /* ===== Demo 3: Batu Gunting Kertas ===== */
-  var RPS = ["rock", "paper", "scissors"];
-  var pw = 0, cw = 0;
-  var rOut = document.getElementById("r-out");
-  var picks = document.querySelectorAll(".pick");
-
-  function rStart() {
-    pw = 0; cw = 0;
-    rOut.textContent = "Let's play rock, paper, or scissors";
-    picks.forEach(function (b) { b.disabled = false; });
-  }
-  function rPlay(p) {
-    if (pw >= 2 || cw >= 2) { return; }
-    var c = RPS[Math.floor(Math.random() * 3)];
-    var w;
-    if ((p === "rock" && c === "scissors") || (p === "scissors" && c === "paper") || (p === "paper" && c === "rock")) {
-      w = "Player";
-    } else if (p === c) {
-      w = "Tie";
-    } else {
-      w = "Computer";
-    }
-    var teks = "\n\nChoose rock, paper, or scissors: " + p + "\nComputer chose: " + c + "\n";
-    if (w === "Player") { pw += 1; teks += "You won"; }
-    else if (w === "Computer") { cw += 1; teks += "Computer won"; }
-    else { teks += "It's a tie"; }
-    teks += "\nCurrent Score - Player:" + pw + ", Computer: " + cw;
-    if (pw >= 2 || cw >= 2) {
-      teks += "\n" + (pw > cw ? "Congratulations! You Won the best of three" : "Computer Won the best of three, Better luck next time");
-      picks.forEach(function (b) { b.disabled = true; });
-    }
-    rOut.textContent += teks;
-    rOut.scrollTop = rOut.scrollHeight;
-  }
-  picks.forEach(function (b) {
-    b.addEventListener("click", function () { rPlay(b.getAttribute("data-pick")); });
-  });
-  document.getElementById("r-reset").addEventListener("click", rStart);
-  rStart();
-
-  /* ===== Demo 4: Kalkulator Power Attack Senjata ===== */
-  var WEAPONS = [["Sword", 5], ["Axe", 7], ["Wand", 4]];
-  var wRows = document.getElementById("w-rows");
-  var wOut = document.getElementById("w-out");
-  var wInputs = [];
-
-  function wNum(x) { return String(parseFloat(x.toFixed(6))); }
-  function wPadL(t, n) { while (t.length < n) { t = " " + t; } return t; }
-  function wPadR(t, n) { while (t.length < n) { t = t + " "; } return t; }
-  function wDash(n) { var t = ""; while (t.length < n) { t += "-"; } return t; }
-
-  function wRender() {
-    var headers = ["Weapon", "Damage", "Power Attack"];
-    var rows = WEAPONS.map(function (w, i) {
-      var d = parseFloat(wInputs[i].value);
-      if (isNaN(d)) { d = 0; }
-      return [w[0], wNum(d), wNum(Math.pow(d, 2))];
-    });
-    var widths = headers.map(function (h, c) {
-      var m = h.length + 2;
-      rows.forEach(function (r) { m = Math.max(m, r[c].length); });
-      return m;
-    });
-    var lines = [];
-    lines.push([wPadR(headers[0], widths[0]), wPadL(headers[1], widths[1]), wPadL(headers[2], widths[2])].join("  "));
-    lines.push(widths.map(wDash).join("  "));
-    rows.forEach(function (r) {
-      lines.push([wPadR(r[0], widths[0]), wPadL(r[1], widths[1]), wPadL(r[2], widths[2])].join("  "));
-    });
-    wOut.textContent = lines.join("\n");
-  }
-
-  WEAPONS.forEach(function (w, i) {
-    var row = document.createElement("div");
-    row.className = "wrow";
-    var lab = document.createElement("span");
-    lab.textContent = w[0];
-    var inp = document.createElement("input");
-    inp.type = "number";
-    inp.value = w[1];
-    inp.setAttribute("inputmode", "decimal");
-    inp.setAttribute("aria-label", "Damage " + w[0]);
-    inp.addEventListener("input", wRender);
-    row.appendChild(lab);
-    row.appendChild(inp);
-    wRows.appendChild(row);
-    wInputs.push(inp);
-  });
-  wRender();
-
-  /* ===== Demo 5: Menggambar Kartu Remi ===== */
-  var K_SUITS = ["\u2665", "\u2666", "\u2663", "\u2660"];
-  var K_RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
-  var kDeck = [];
-  var kOut = document.getElementById("k-out");
-  var kQty = document.getElementById("k-qty");
-  var kGo = document.getElementById("k-go");
-  var kPrompt = "How many cards do you want to draw? ";
-
-  function kNewDeck() {
-    kDeck = [];
-    K_SUITS.forEach(function (su) {
-      K_RANKS.forEach(function (ra) { kDeck.push([su, ra]); });
-    });
-    for (var i = kDeck.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = kDeck[i]; kDeck[i] = kDeck[j]; kDeck[j] = tmp;
-    }
-  }
-  function kCard(c) {
-    var sp = c[1].length === 2 ? "" : " ";
-    return "\n   +-------+\n" +
-      "   |" + c[1] + "     " + sp + "|\n" +
-      "   |       |\n" +
-      "   |   " + c[0] + "   |\n" +
-      "   |       |\n" +
-      "   |" + sp + "     " + c[1] + "|\n" +
-      "   +-------+\n";
-  }
-  function kStart() {
-    kNewDeck();
-    kOut.textContent = kPrompt + "_";
-    kGo.disabled = false;
-  }
-  function kDraw() {
-    if (kDeck.length === 0) { return; }
-    var raw = kQty.value.trim();
-    var n = parseInt(raw, 10);
-    var teks = "\n" + kPrompt + raw + "\n";
-    if (isNaN(n)) {
-      teks += "Masukan angka yang valid.\n";
-    } else if (n <= 0) {
-      teks += "Minimal 1 Kartu.\n";
-    } else {
-      for (var i = 0; i < n && kDeck.length > 0; i++) {
-        teks += kCard(kDeck.pop());
-      }
-      teks += "Sisa kartu: " + kDeck.length + "\n";
-      if (kDeck.length === 0) {
-        teks += "We are out of cards";
-        kGo.disabled = true;
-      }
-    }
-    kOut.textContent += teks;
-    kOut.scrollTop = kOut.scrollHeight;
-  }
-  kGo.addEventListener("click", kDraw);
-  kQty.addEventListener("keydown", function (e) { if (e.key === "Enter") { kDraw(); } });
-  document.getElementById("k-reset").addEventListener("click", kStart);
-  kStart();
-</script>
-
+    })();
+  </script>
 </body>
 </html>
